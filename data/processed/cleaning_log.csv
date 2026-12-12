@@ -1,0 +1,15 @@
+step,rows_or_cells_affected,note
+Parse End_Time and Weather_Timestamp to datetime,20000,also created impact_minutes = End_Time - Start_Time
+"Trim spaces / fix case in City, State, Airport_Code, Weather_Condition",0,0 means the text was already consistent
+Group Weather_Condition into weather_group + is_windy,19921,44 spellings -> 8 groups
+Remove true duplicates (identical in all raw columns except ID),0,
+Flag accidents sharing start time + coordinates + city (kept),547,258 groups
+Physical-limit check on Temperature(F),0,limits -60 to 130
+Physical-limit check on Humidity(%),0,limits 0 to 100
+Physical-limit check on Pressure(in),1,limits 25 to 32
+Physical-limit check on Visibility(mi),0,limits 0 to 100
+Physical-limit check on Wind_Speed(mph),0,limits 0 to 150
+Physical-limit check on Precipitation(in),0,limits 0 to 10
+Physical-limit check on Distance(mi),0,limits 0 to 100
+Flag station weather more than 3 h from the accident (kept),39,
+"Set data types (categories, int8, Int8, bool) and drop replaced text columns",51,

@@ -1,0 +1,10 @@
+**/AI*Log*
+**/*AI*Use*
+notebooks/run.log
+**/.ipynb_checkpoints/
+__pycache__/
+*.pyc
+data/raw/weather/
+.env
+.env.*
+!.env.example
